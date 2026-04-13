@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a0f" />
+  <meta name="color-scheme" content="dark" />
+  <title>Jani Algebra & Scientific Calculator — AI Guide</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo" aria-label="MJ">MJ</span>
+        <div>
+          <h1>Jani Algebra & Scientific Calculator</h1>
+          <p class="tagline">Standard keys by default — advanced algebra on demand + guidance</p>
+        </div>
+      </div>
+      <div class="mr-jani-logo" aria-label="Mr Jani">
+        <span class="mr-jani-glow" aria-hidden="true"></span>
+        <svg class="mr-jani-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="mjaniGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fbbf24" />
+              <stop offset="0.45" stop-color="#5eb0ff" />
+              <stop offset="1" stop-color="#c4b5fd" />
+            </linearGradient>
+          </defs>
+          <rect x="2.5" y="2.5" width="35" height="35" rx="11" stroke="url(#mjaniGrad)" stroke-width="1.5" fill="rgba(18, 24, 34, 0.92)" />
+          <path
+            d="M22.5 10.5v16.2c0 4.2-2.8 7.3-7.8 7.3-2.4 0-4.5-.7-6.1-2.1"
+            stroke="url(#mjaniGrad)"
+            stroke-width="2.35"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+          <circle cx="28" cy="12" r="2.2" fill="url(#mjaniGrad)" opacity="0.95" />
+        </svg>
+        <div class="mr-jani-text">
+          <span class="mr-jani-title">Mr</span>
+          <span class="mr-jani-name">Jani</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="calc-panel" aria-label="Calculator">
+        <div class="display-wrap">
+          <div class="display-sub" id="display-expr" aria-live="polite"></div>
+          <div class="display-main" id="display-main" aria-live="polite">0</div>
+        </div>
+
+        <button
+          type="button"
+          class="adv-toggle"
+          id="adv-toggle"
+          aria-expanded="false"
+          aria-controls="advanced-wrap"
+        >
+          <span class="adv-toggle-text">Show advanced &amp; algebra keys</span>
+          <span class="adv-toggle-hint" aria-hidden="true">▼</span>
+        </button>
+        <div class="keypad keypad-basic" id="keypad-basic" aria-label="Standard calculator keys"></div>
+        <div class="advanced-wrap" id="advanced-wrap" hidden>
+          <div class="advanced-toolbar">
+            <label class="toggle">
+              <input type="checkbox" id="angle-deg" checked />
+              <span>Degrees for sin / cos / tan</span>
+            </label>
+          </div>
+          <div class="keypad keypad-advanced" id="keypad-advanced" aria-label="Advanced algebra and scientific keys"></div>
+        </div>
+      </section>
+
+      <aside class="guide-panel" aria-label="Guidance assistant">
+        <div class="guide-head">
+          <h2>Guidance assistant</h2>
+          <p class="guide-hint">Ask how to use a key, or try a suggested question.</p>
+        </div>
+        <div class="chips" id="suggested-chips"></div>
+        <div class="chat" id="chat-log" role="log" aria-live="polite"></div>
+        <form class="chat-form" id="chat-form">
+          <label class="sr-only" for="chat-input">Your question</label>
+          <input type="text" id="chat-input" placeholder="e.g. How do I use mod and factorial?" autocomplete="off" />
+          <button type="submit" class="btn primary">Ask</button>
+        </form>
+        <details class="ai-options">
+          <summary>Optional: local AI (Ollama)</summary>
+          <p class="small">If you run <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> on this PC, answers can use your model. Otherwise the built-in guide replies offline.</p>
+          <label>
+            Ollama model
+            <input type="text" id="ollama-model" value="llama3.2" placeholder="llama3.2" />
+          </label>
+          <label class="check">
+            <input type="checkbox" id="use-ollama" />
+            <span>Use Ollama when available</span>
+          </label>
+        </details>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Runs offline: bundled math.js and local files. Built-in guide needs no internet. Optional Ollama uses your PC only.</span>
+    </footer>
+  </div>
+
+  <script src="vendor/math.min.js"></script>
+  <script src="guide.js"></script>
+  <script src="calculator.js"></script>
+</body>
+</html>
